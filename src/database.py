@@ -8,7 +8,7 @@ from pathlib import Path
 from contextlib import closing
 
 # Path to database files.
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 DB_PATH = BASE_DIR / "wash.db"
 
@@ -54,10 +54,13 @@ def initialize_db():
                     middle_name TEXT,
                     email TEXT NOT NULL UNIQUE,
                     password_hash TEXT NOT NULL,
+                    role_id INTEGER NOT NULL
+                        CHECK (role_id IN (1, 2, 3)),
+                    branch_id INTEGER NOT NULL,
                     is_active BOOLEAN NOT NULL DEFAULT TRUE,
                     
                     FOREIGN KEY (role_id)
-                        REFERENCES roles(id)
+                        REFERENCES roles(id),
                     FOREIGN KEY (branch_id)
                         REFERENCES branches(id)
                 )
@@ -84,12 +87,15 @@ def initialize_db():
             connection.execute("""
                 CREATE TABLE IF NOT EXISTS wagons_history(
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    FOREIGN KEY (train_id) NOT NULL
-                        REFERENCES trains(id)
-                    FOREIGN KEY (wagon_id) NOT NULL
+                    train_id INTEGER NOT NULL,
+                    wagon_id INTEGER NOT NULL,
+                    added_at TEXT NOT NULL,
+                    removed_at TEXT,
+                    
+                    FOREIGN KEY (train_id)
+                        REFERENCES trains(id),
+                    FOREIGN KEY (wagon_id)
                         REFERENCES wagons(id)
-                    added_at TEXT,
-                    removed_at TEXT
                 )
             """)
 
@@ -99,16 +105,20 @@ def initialize_db():
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     client_uuid INTEGER NOT NULL UNIQUE,
                     device_id INTEGER NOT NULL,
-                    FOREIGN KEY (wagon_id) NOT NULL
-                        REFERENCES wagons(id),
-                    FOREIGN KEY (branch_id) NOT NULL
-                        REFERENCES branches(id),
-                    FOREIGN KEY (employee_id) NOT NULL
-                        REFERENCES employees(id),
+                    wagon_id INTEGER NOT NULL,
+                    employee_id INTEGER NOT NULL,
+                    branch_id INTEGER NOT NULL,
                     started_at TEXT NOT NULL,
                     finished_at TEXT NOT NULL,
                     duration_seconds INTEGER NOT NULL
                         CHECK (duration_seconds >= 0),
-                    synced BOOLEAN NOT NULL DEFAULT FALSE
+                    synced BOOLEAN NOT NULL DEFAULT FALSE,
+                    
+                    FOREIGN KEY (wagon_id)
+                        REFERENCES wagons(id),
+                    FOREIGN KEY (branch_id)
+                        REFERENCES branches(id),
+                    FOREIGN KEY (employee_id)
+                        REFERENCES employees(id)
                 )
             """)
