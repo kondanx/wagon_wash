@@ -31,3 +31,11 @@ def calculate_speed(duration):
     round(wagon_speed, 1)
 
     return wagon_speed
+
+def mode_changing():
+    mode = input()
+    if mode == ("start_washing"):
+
+    else:
+        
+        return
