@@ -34,8 +34,8 @@ def calculate_speed(duration):
 
 def wait_for_button():
     """Waiting for a key press."""
-    waiting_zero = int(input())
-    while(waiting_zero != 0):
+    waiting_zero = input()
+    while(waiting_zero == " "):
         sleep(1)
 
 def mode_changing():

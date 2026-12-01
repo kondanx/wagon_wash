@@ -20,7 +20,7 @@ print(wagons)
 for wagon in wagons:
     start_time = logic.start_timer()
 
-    print(f"When the wagon({wagon}) washed is finished, write 0: ", end="")
+    print(f"When the wagon({wagon}) washed is finished, press the Enter key: ", end="")
 
     logic.wait_for_button()
 
