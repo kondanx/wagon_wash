@@ -8,9 +8,9 @@ from pathlib import Path
 from contextlib import closing
 
 # Path to database files.
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
-DB_PATH = BASE_DIR / "wash.db"
+DB_PATH = DATA_DIR / "wash.db"
 
 def connect_db():
     """Connects to a SQLite database."""
@@ -36,6 +36,7 @@ def initialize_db():
                 )
             """)
 
+
             # BRANCHES TABLE
             connection.execute("""
                 CREATE TABLE IF NOT EXISTS branches(
@@ -44,6 +45,7 @@ def initialize_db():
                     branch_address TEXT NOT NULL UNIQUE
                 )
             """)
+
 
             # EMPLOYEES TABLE
             connection.execute("""
@@ -66,6 +68,7 @@ def initialize_db():
                 )
             """)
 
+
             # WAGONS TABLE
             connection.execute("""
                 CREATE TABLE IF NOT EXISTS wagons(
@@ -74,6 +77,7 @@ def initialize_db():
                 )
             """)
 
+
             # TRAINS TABLE
             connection.execute("""
                 CREATE TABLE IF NOT EXISTS trains(
@@ -81,6 +85,7 @@ def initialize_db():
                     train_number INTEGER NOT NULL UNIQUE
                 )
             """)
+
 
             # WAGONS_HISTORY TABLE (stores the history of train consists)
             # Need to finish implementing `added_at` and `removed_at`.
@@ -98,6 +103,7 @@ def initialize_db():
                         REFERENCES wagons(id)
                 )
             """)
+
 
             # WASH_SESSIONS TABLE
             connection.execute("""
