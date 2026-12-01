@@ -28,14 +28,17 @@ def calculate_speed(duration):
     wagon_length = 25 # In meters
     wagon_speed = (wagon_length / duration) * 3.6 # In km/h
 
-    round(wagon_speed, 1)
+    wagon_speed = round(wagon_speed, 1)
 
     return wagon_speed
 
-def mode_changing():
-    mode = input()
-    if mode == ("start_washing"):
+def wait_for_button():
+    """Waiting for a key press."""
+    waiting_zero = int(input())
+    while(waiting_zero != 0):
+        sleep(1)
 
-    else:
-        
-        return
+def mode_changing():
+    """Changes the operating mode in console."""
+    mode = input()
+    return mode

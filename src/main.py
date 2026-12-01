@@ -8,6 +8,9 @@ import logic
 import database
 from time import sleep
 
+# CREATE DATABASE MODULES
+database.initialize_db()
+
 # Variables
 wait_for_button_enter = None
 
@@ -16,7 +19,16 @@ print(wagons)
 
 for wagon in wagons:
     start_time = logic.start_timer()
-    sleep(1)
-    duration = round(logic.stop_timer(start_time))
+
+    print(f"When the wagon({wagon}) washed is finished, write 0: ", end="")
+
+    logic.wait_for_button()
+
+    duration = logic.stop_timer(start_time)
     wagon_speed = logic.calculate_speed(duration)
-    print(wagon_speed)
+    
+    if (wagon_speed % 10 == 0):
+        print(f"Wagon({wagon}) speed: {wagon_speed:g} km/h")
+    else:
+        print(f"Wagon({wagon}) speed: {wagon_speed} km/h")
+    
