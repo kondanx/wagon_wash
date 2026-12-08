@@ -2,10 +2,16 @@
 SQLite database module.
 Manages table creation, saves wash records, and retrieves historical data.
 """
-
+# Imports
 import sqlite3
 from pathlib import Path
 from contextlib import closing
+
+# Argon
+from argon2 import PasswordHasher
+from argon2.exceptions import VerifyMismatchError
+
+ph = PasswordHasher()
 
 # Path to database files.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -40,9 +46,10 @@ def initialize_db():
             """)
 
 def create_user(login, first_name, last_name, password):
+    hashed_password = ph.hash(password)
     with closing(connect_db()) as connection:
             with connection:
-                connection.execute("INSERT INTO users (login, first_name, last_name, password) VALUES(?, ?, ?, ?)", (login, first_name, last_name, password))
+                connection.execute("INSERT INTO users (login, first_name, last_name, password) VALUES(?, ?, ?, ?)", (login, first_name, last_name, hashed_password))
 
 def return_user_login(login):
      with closing(connect_db()) as connection:
@@ -71,3 +78,11 @@ def return_user_last_name(login):
                 cursor = connection.execute("SELECT last_name from users WHERE login = ?", (login, ))
                 row = cursor.fetchone()
                 return row[0] if row else None
+
+def check_password(stored_hash, user_password):
+     if not stored_hash:
+          return False
+     try:
+          return ph.verify(stored_hash, user_password)
+     except VerifyMismatchError:
+          return False
