@@ -11,12 +11,18 @@ from time import sleep
 # CREATE DATABASE MODULES
 database.initialize_db()
 
+logic.mode_changing()
 # Variables
 wait_for_button_enter = None
 
+
+
+"""
 wagons = input("Enter wagons' numbers: ").split()
 print(wagons)
+"""
 
+"""
 for wagon in wagons:
     start_time = logic.start_timer()
 
@@ -31,4 +37,4 @@ for wagon in wagons:
         print(f"Wagon({wagon}) speed: {wagon_speed:g} km/h")
     else:
         print(f"Wagon({wagon}) speed: {wagon_speed} km/h")
-    
+"""

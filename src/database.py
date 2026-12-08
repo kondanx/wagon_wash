@@ -28,103 +28,46 @@ def initialize_db():
     with closing(connect_db()) as connection:
         with connection:
 
-            # ROLES TABLE
-            connection.execute("""
-                CREATE TABLE IF NOT EXISTS roles(
+            connection.execute(
+            """
+                CREATE TABLE IF NOT EXISTS users (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    role_name TEXT NOT NULL UNIQUE
-                )
-            """)
-
-
-            # BRANCHES TABLE
-            connection.execute("""
-                CREATE TABLE IF NOT EXISTS branches(
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    branch_name TEXT NOT NULL UNIQUE,
-                    branch_address TEXT NOT NULL UNIQUE
-                )
-            """)
-
-
-            # EMPLOYEES TABLE
-            connection.execute("""
-                CREATE TABLE IF NOT EXISTS employees(
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    login TEXT NOT NULL UNIQUE,
                     first_name TEXT NOT NULL,
-                    last_name TEXT NOT NULL,
-                    middle_name TEXT,
-                    email TEXT NOT NULL UNIQUE,
-                    password_hash TEXT NOT NULL,
-                    role_id INTEGER NOT NULL
-                        CHECK (role_id IN (1, 2, 3)),
-                    branch_id INTEGER NOT NULL,
-                    is_active BOOLEAN NOT NULL DEFAULT TRUE,
-                    
-                    FOREIGN KEY (role_id)
-                        REFERENCES roles(id),
-                    FOREIGN KEY (branch_id)
-                        REFERENCES branches(id)
+                    last_name TEXT,
+                    password INTEGER NOT NULL
                 )
             """)
 
+def create_user(login, first_name, last_name, password):
+    with closing(connect_db()) as connection:
+            with connection:
+                connection.execute("INSERT INTO users (login, first_name, last_name, password) VALUES(?, ?, ?, ?)", (login, first_name, last_name, password))
 
-            # WAGONS TABLE
-            connection.execute("""
-                CREATE TABLE IF NOT EXISTS wagons(
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    wagon_number INTEGER NOT NULL UNIQUE
-                )
-            """)
+def return_user_login(login):
+     with closing(connect_db()) as connection:
+          with connection:
+               cursor = connection.execute("SELECT login from users WHERE login = ?", (login, ))
+               row = cursor.fetchone()
+               return row[0] if row else 0
 
+def return_user_password(login):
+    with closing(connect_db()) as connection:
+        with connection:
+            cursor = connection.execute("SELECT password from users WHERE login = ?", (login, ))
+            row = cursor.fetchone()
+            return row[0] if row else None
 
-            # TRAINS TABLE
-            connection.execute("""
-                CREATE TABLE IF NOT EXISTS trains(
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    train_number INTEGER NOT NULL UNIQUE
-                )
-            """)
+def return_user_first_name(login):
+    with closing(connect_db()) as connection:
+            with connection:
+                cursor = connection.execute("SELECT first_name from users WHERE login = ?", (login, ))
+                row = cursor.fetchone()
+                return row[0] if row else None
 
-
-            # WAGONS_HISTORY TABLE (stores the history of train consists)
-            # Need to finish implementing `added_at` and `removed_at`.
-            connection.execute("""
-                CREATE TABLE IF NOT EXISTS wagons_history(
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    train_id INTEGER NOT NULL,
-                    wagon_id INTEGER NOT NULL,
-                    added_at TEXT NOT NULL,
-                    removed_at TEXT,
-                    
-                    FOREIGN KEY (train_id)
-                        REFERENCES trains(id),
-                    FOREIGN KEY (wagon_id)
-                        REFERENCES wagons(id)
-                )
-            """)
-
-
-            # WASH_SESSIONS TABLE
-            connection.execute("""
-                CREATE TABLE IF NOT EXISTS wash_sessions(
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    client_uuid INTEGER NOT NULL UNIQUE,
-                    device_id INTEGER NOT NULL,
-                    wagon_id INTEGER NOT NULL,
-                    employee_id INTEGER NOT NULL,
-                    branch_id INTEGER NOT NULL,
-                    started_at TEXT NOT NULL,
-                    finished_at TEXT NOT NULL,
-                    duration_seconds INTEGER NOT NULL
-                        CHECK (duration_seconds >= 0),
-                    synced BOOLEAN NOT NULL DEFAULT FALSE,
-                    
-                    FOREIGN KEY (wagon_id)
-                        REFERENCES wagons(id),
-                    FOREIGN KEY (branch_id)
-                        REFERENCES branches(id),
-                    FOREIGN KEY (employee_id)
-                        REFERENCES employees(id)
-                )
-            """)
+def return_user_last_name(login):
+    with closing(connect_db()) as connection:
+            with connection:
+                cursor = connection.execute("SELECT last_name from users WHERE login = ?", (login, ))
+                row = cursor.fetchone()
+                return row[0] if row else None

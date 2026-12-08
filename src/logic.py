@@ -4,6 +4,7 @@ Handles wash duration timing, wagon speed calculation, and queue management.
 """
 
 # Imports
+import database
 from time import perf_counter, sleep
 
 
@@ -40,5 +41,27 @@ def wait_for_button():
 
 def mode_changing():
     """Changes the operating mode in console."""
-    mode = input()
-    return mode
+    mode = int(input(f"Choose the mode you need" \
+                "\n=========================" \
+                "\n1.Log in to account." \
+                "\n2.Add new account." \
+                "\n=========================" \
+                "\nEnter the mode you need(1/2): "))
+    if (mode == 1):
+        login = input("Enter your login: ")
+        password = database.return_user_password(login)
+        first_name = database.return_user_first_name(login)
+        last_name = database.return_user_last_name(login)
+        user_password = int(input("Enter your password: "))
+        if (user_password == password):
+            print("Your password is correct!")
+            print(f"Hello, {first_name} {last_name}!")
+        else:
+            print("Your password isn't correct!")
+
+    elif (mode == 2):
+        login = input("Enter your login: ")
+        first_name = input("Enter your first name: ")
+        last_name = input("Enter your last name: ")
+        password = input("Enter your password: ")
+        database.create_user(login, first_name, last_name, password)
