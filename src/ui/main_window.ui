@@ -36,20 +36,19 @@ font-family: Times New Roman;</string>
     </property>
     <property name="styleSheet">
      <string notr="true">QPushButton {
-    background-color: #2b2b2b; /* Исходный цвет кнопки (например, темный) */
-    color: white;              /* Исходный цвет текста */
+    background-color: #2b2b2b; 
+    color: gray;              
     border: 1px solid #555555;
-    border-radius: 15px;
+    border-radius: 7.5px;
     padding: 6px;
 }
 
 QPushButton:hover {
-    background-color: #ffffff; /* Белый фон при наведении */
-    color: #000000;            /* Черный текст при наведении, чтобы он не слился с фоном */
+    color: white;             
 }
 
 QPushButton:pressed {
-    background-color: #e0e0e0; /* Слегка серый цвет при нажатии (для отклика) */
+	background-color: #474747;
 }</string>
     </property>
     <property name="text">
@@ -59,7 +58,7 @@ QPushButton:pressed {
    <widget class="QLabel" name="wagon_wash">
     <property name="geometry">
      <rect>
-      <x>300</x>
+      <x>290</x>
       <y>30</y>
       <width>191</width>
       <height>91</height>
